@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cardápio — Bar do Possi - Logo PNG vs ICO</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root{
+    --bg-dark:#121212;
+    --panel:#1f1f1f;
+    --accent:#ff6f61;
+    --neon:#c6ff00;
+    --muted:#ccc;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: 'Montserrat', sans-serif;
+    background:var(--bg-dark);
+    color:#eee;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* HEADER / LOGO + TITLE */
+  header{
+    background:var(--panel);
+    padding: 12px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    border-bottom:3px solid rgba(255,111,97,0.08);
+    position:sticky;
+    top:0;
+    z-index:120;
+  }
+  .logo-wrap{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px;
+    border-radius:14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 28px rgba(198,255,0,0.03);
+    border: 1px solid rgba(198,255,0,0.06);
+    backdrop-filter: blur(4px);
+    margin-right: 18px;
+  }
+  .logo{
+    width: 140px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.6));
+    transition: transform .25s ease;
+  }
+  .logo-wrap:hover .logo{ transform: scale(1.03) }
+
+  .bar-name {
+    font-weight: 900;
+    font-size: 2.2rem;
+    color: var(--neon);
+    text-shadow: 0 0 12px var(--neon);
+    letter-spacing: 2px;
+    user-select: none;
+  }
+
+  /* NAV */
+  nav{
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    background:#222;
+    padding:12px 10px;
+    position:sticky;
+    top:72px;
+    z-index:110;
+  }
+  nav button{
+    background:none;border:0;color:#eee;padding:8px 12px;border-radius:8px;cursor:pointer;
+    font-weight:700;
+  }
+  nav button.active, nav button:hover{
+    background:var(--accent); color:#111;
+  }
+
+  /* LAYOUT */
+  .container{ max-width:1200px; margin:26px auto; padding:0 16px 46px; }
+  .category{ margin-bottom:34px; }
+  .category h2{
+    margin:0 0 14px 0; font-size:1.6rem; border-bottom:2px solid var(--accent); padding-bottom:8px;
+  }
+  .items{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:16px;
+  }
+  .item{
+    background:var(--panel);
+    border-radius:12px;
+    overflow:hidden;
+    transition: transform .28s ease, box-shadow .28s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    cursor:pointer;
+  }
+  .item:hover{ transform:translateY(-6px); box-shadow:0 14px 40px rgba(255,111,97,0.14) }
+  .item-media{ position:relative; overflow:hidden; }
+  .item-media img{
+    width:100%; height:200px; object-fit:cover;
+    transition: transform .7s cubic-bezier(.2,.9,.2,1);
+  }
+  .item:hover .item-media img{ transform:scale(1.12) translateY(-4px); }
+
+  /* image initial zoom ("hero feel") */
+  .item.media-hero .item-media img{
+    transform: scale(1.06);
+    transition: transform .9s ease;
+  }
+
+  .item-content{ padding:12px 14px; }
+  .item-content h3{ margin:0 0 6px 0; font-size:1.15rem; }
+  .item-content p{ margin:0 0 10px 0; color:var(--muted); font-size:.92rem; }
+  .price{ font-weight:800; color:var(--accent); font-size:1rem; }
+
+  /* FOOTER */
+  footer{
+    background:#2d0b39;
+    color:var(--neon);
+    text-align:center;
+    padding:26px 14px;
+    border-radius:14px 14px 0 0;
+    box-shadow:0 -6px 30px rgba(0,0,0,0.6);
+    margin-top:18px;
+  }
+  footer .social{ margin-bottom:10px; }
+  footer .social a{ color:var(--neon); margin:0 10px; font-size:20px; text-decoration:none; }
+  footer a:hover{ color:#ff2285; }
+  footer .contacts{ color:#fff; opacity:.9; font-weight:700; margin-top:10px; line-height:1.6; }
+  footer .copy{ margin-top:12px; color:#daf799; font-weight:600; font-size:.95rem; }
+
+  @media(max-width:640px){
+    nav{ top:84px; gap:10px; padding:10px 8px; }
+    .item-media img{ height:150px }
+    .logo{ width:120px }
+    .bar-name{ font-size:1.8rem; }
+  }
+
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo-wrap" aria-hidden="false">
+      <img class="logo" src="https://i.ibb.co/ZzCbm0sV/logo-removebg-preview.png" alt="Logo Bar do Possi" class="logo-bar" alt="Logo Bar do Possi PNG">
+    </div>
+    <div class="bar-name">Bar do Possi</div>
+  </header>
+
+  <nav>
+    <button class="active" data-cat="petiscos">Petiscos</button>
+    <button data-cat="espetinhos">Espetinhos</button>
+    <button data-cat="bebidas">Bebidas</button>
+    <button data-cat="drinks">Drinks</button>
+  </nav>
+
+  <div class="container">
+    <section id="petiscos" class="category">
+      <h2>Petiscos</h2>
+      <div class="items">
+        <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/yBNCwhvd/dfbef7baaf3915991668f02ca0b64580.jpg" alt="Caldinho de feijão"></div>
+          <div class="item-content">
+            <h3>Caldinho de feijão</h3>
+            <p>Delicioso caldinho tradicional para abrir o apetite.</p>
+            <div class="price">R$ 14,99</div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-media"><img src="https://i.ibb.co/h1HYngZJ/caldinho-de-camarao-68da6bb2ee493.png" alt="Caldinho de camarão"></div>
+          <div class="item-content">
+            <h3>Caldinho de camarão</h3>
+            <p>Saboroso caldinho com camarões frescos.</p>
+            <div class="price">R$ 14,99</div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-media"><img src="https://i.ibb.co/1JXsbSS3/Batata-frita.jpg" alt="Batata frita"></div>
+          <div class="item-content">
+            <h3>Batata frita (porção)</h3>
+            <p>Porção generosa de batatas crocantes.</p>
+            <div class="price">R$ 16,99</div>
+          </div>
+        </article>
+       
+        <article class="item">
+          <div class="item-media"><img src="https://i.ibb.co/8nzxHsDb/pastel-frito-rotated.jpg" alt="Pastelzinho Frito"></div>
+          <div class="item-content">
+            <h3>Pastelzinho Frito (porção)</h3>
+            <p>Porção generosa de Pastelzinho frito.</p>
+            <div class="price">R$ 29,99</div>
+          </div>
+        </article>     
+ 
+       <article class="item">
+          <div class="item-media"><img src="https://i.ibb.co/LDcgkz6T/bolinho-de-arroz-recheado-com-queijo-de-minas-1582288356463-v2-4x3.jpg" alt="Bolinho Crocante"></div>
+          <div class="item-content">
+            <h3>Bolinho Crocante (porção)</h3>
+            <p>Porção generosa de Bolinhos crocantes.</p>
+            <div class="price">R$ 29,99</div>
+          </div>
+        </article>  
+       
+       <article class="item">
+          <div class="item-media"><img src="https://i.ibb.co/YBBVKGRx/Batata-frita-com-calabresa-acebolada-1-730x365.png" alt="Calabresa com fritas"></div>
+          <div class="item-content">
+            <h3>Calabresa com fritas </h3>
+            <p>Porção generosa de calabresa e batatas crocantes.</p>
+            <div class="price">R$ 34,99</div>
+          </div>
+        </article>
+
+       <article class="item">
+          <div class="item-media"><img src="https://i.ibb.co/Xr57mN5h/file-com-fritas.jpg" alt="Filé com fritas"></div>
+          <div class="item-content">
+            <h3>Filé com fritas </h3>
+            <p>Porção generosa de filé e batatas crocantes.</p>
+            <div class="price">R$ 49,99</div>
+          </div>
+        </article>
+</div>
+    </section>
+
+    <section id="espetinhos" class="category" style="display:none;">
+      <h2>Espetinhos</h2>
+      <div class="items">
+        <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/r2PdYWBs/carne.jpg" alt="Espetinho de carne"></div>
+          <div class="item-content">
+            <h3>Espetinho de carne</h3>
+            <p>Carne suculenta grelhada na brasa.</p>
+            <div class="price">R$ 14,99</div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-media"><img src="https://i.ibb.co/yFKMgpwk/frango.jpg" alt="Espetinho de frango"></div>
+          <div class="item-content">
+            <h3>Espetinho de frango</h3>
+            <p>Frango temperado e grelhado na brasa.</p>
+            <div class="price">R$ 14,99</div>
+          </div>
+        </article>
+     
+        <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/wFYxh20p/images.jpg" alt="Espetinho de carne com queijo"></div>
+          <div class="item-content">
+            <h3>Espetinho de carne com queijo</h3>
+            <p>Carne suculenta com bacon queijo na brasa.</p>
+            <div class="price">R$ 16,99</div>
+          </div>
+        </article>
+ 
+       <article class="item">
+          <div class="item-media"><img src="https://i.ibb.co/LXsqZdvP/frango-com-bacon.jpg" alt="Espetinho de frango"></div>
+          <div class="item-content">
+            <h3>Espetinho de frango com bacon</h3>
+            <p>Frango temperado e grelhado na brasa.</p>
+            <div class="price">R$ 16,99</div>
+          </div>
+        </article>
+</div>
+    </section>
+
+    <section id="bebidas" class="category" style="display:none;">
+      <h2>Bebidas</h2>
+      <div class="items">
+        <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/NdJwb7LZ/brahma.jpg" alt="Brahma lata"></div>
+          <div class="item-content">
+            <h3>Brahma lata</h3>
+            <p>Cerveja gelada para refrescar.</p>
+            <div class="price">R$ 8,00</div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-media"><img src="https://i.ibb.co/qFPTbxJR/cerveja-heineken-lata-269ml-4e6dfbb4-e3e2-4a0a-9931-1aed3d4b3370.jpg" alt="Heineken lata"></div>
+          <div class="item-content">
+            <h3>Heineken lata</h3>
+            <p>Cerveja premium com sabor marcante.</p>
+            <div class="price">R$ 12,00</div>
+          </div>
+        </article>
+     
+        <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/KxT4fXSh/cocaguarana.jpg" alt="Refrigerante lata"></div>
+          <div class="item-content">
+            <h3>Brahma lata</h3>
+            <p>Refrigerante gelado para refrescar.</p>
+            <div class="price">R$ 8,00</div>
+          </div>
+        </article>
+
+        <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/Qv6k4nLM/8-4-floz-can-of-Red-Bull-Energy-Drink.jpg" alt="Redbull lata"></div>
+          <div class="item-content">
+            <h3>Redbull Lata</h3>
+            <p>Redbull gelado para refrescar.</p>
+            <div class="price">R$ 15,00</div>
+          </div>
+        </article>
+
+        <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/jvM9r8Pk/shopping-2023-08-28t130846-088-b17cy747kz.webp" alt="Agua mineral"></div>
+          <div class="item-content">
+            <h3>Agua Mineral</h3>
+            <p>Agua Mineral gelado para refrescar.</p>
+            <div class="price">R$ 5,00</div>
+          </div>
+        </article>
+
+      <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/x8swz2Nz/33249720.png" alt="ICE"></div>
+          <div class="item-content">
+            <h3>ICE</h3>
+            <p>ICE gelada para refrescar.</p>
+            <div class="price">R$ 12,00</div>
+          </div>
+        </article> 
+
+       <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/5xzDhj8t/whisky-johnnie-walker-red-label-500ml-1010-1-36aad7fe984c0463f4ca9abc85cf14aa.webp" alt="Jhonnie (LITRO)"></div>
+          <div class="item-content">
+            <h3>Jhonnie (LITRO)</h3>
+            <p>Aprecie o clássico Johnnie Walker.</p>
+            <div class="price">R$ 160,00</div>
+          </div>
+        </article>
+
+        <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/GYhkGxW/4500197-02.webp" alt="Old Parr (LITRO)"></div>
+          <div class="item-content">
+            <h3>Old Parr (LITRO)</h3>
+            <p>Aprecie o clássico Old Parr.</p>
+            <div class="price">R$ 230,00</div>
+          </div>
+        </article>
+
+        <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/wrNqZbM4/smirnoff-vodka-qqjea0xfhw.webp" alt="Vodka Sminoff (LITRO)"></div>
+          <div class="item-content">
+            <h3>Vodka Sminoff (LITRO)</h3>
+            <p>Aprecie o clássico Vodka Sminoff.</p>
+            <div class="price">R$ 100,00</div>
+          </div>
+        </article>
+
+        <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/8gJNPYqG/Gin-Tanqueray-Special-Dry-750-Ml.jpg" alt="GYN Tanqueray (LITRO)"></div>
+          <div class="item-content">
+            <h3>GYN Tanqueray (LITRO)</h3>
+            <p>Aprecie o clássico GYN Tanqueray.</p>
+            <div class="price">R$ 190,00</div>
+          </div>
+        </article>
+</div>
+    </section>
+
+    <section id="drinks" class="category" style="display:none;">
+      <h2>Drinks</h2>
+      <div class="items">
+        <article class="item media-hero">
+          <div class="item-media"><img src="https://i.ibb.co/qhcL73J/Caipirinha-Famigerada-400x375-optimized.webp" alt="Caipirinha"></div>
+          <div class="item-content">
+            <h3>Caipirinha</h3>
+            <p>Clássico brasileiro com limão e cachaça.</p>
+            <div class="price">R$ 15,00</div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-media"><img src="https://i.ibb.co/qYYjk2Wp/shutterstock-1126087430.jpg" alt="Drink com gin"></div>
+          <div class="item-content">
+            <h3>Drink com Gyn</h3>
+            <p>Refrescante e aromático com gin.</p>
+            <div class="price">R$ 25,00</div>
+          </div>
+        </article>
+      
+        <article class="item">
+          <div class="item-media"><img src="https://i.ibb.co/ds9FC9RN/copo-whisky-1024x451.jpg" alt="Dose dupla de Uísque"></div>
+          <div class="item-content">
+            <h3>Dose dupla de Uísque</h3>
+            <p>Refrescante e aromático com gin.</p>
+            <div class="price">R$ 16,00</div>
+          </div>
+        </article>
+</div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="social">
+      <a href="https://www.instagram.com/bardopossi/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/5581982399751" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="mailto:arenapossibar@gmail.com" aria-label="E-mail"><i class="far fa-envelope"></i></a>
+    </div>
+
+    <div class="contacts">
+      Rua Real da Torre, 1761 - Recife/PE <br>
+      WhatsApp: <a href="https://wa.me/5581982399751" style="color:inherit;text-decoration:underline"> (81) 98239-9751</a> • <a href="https://www.instagram.com/bardopossi/" style="color:inherit;text-decoration:underline">Instagram</a> • <a href="mailto:arenapossibar@gmail.com" style="color:inherit;text-decoration:underline">E-mail</a>
+    </div>
+
+    <div class="copy">© 2025 Bar do Possi — Samba com cor, energia e identidade!</div>
+  </footer>
+
+<script>
+  // category switch
+  const buttons = document.querySelectorAll('nav button');
+  const sections = document.querySelectorAll('.category');
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', () => {
+      buttons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.getAttribute('data-cat');
+      sections.forEach(sec=>{
+        sec.style.display = (sec.id === cat) ? 'block' : 'none';
+      });
+      // small scroll to top of section for mobile
+      document.querySelector('#'+cat).scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+</script>
+</body>
+</html>
